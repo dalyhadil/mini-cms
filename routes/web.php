@@ -30,9 +30,9 @@ Route::get('/heure', function () {
     ]);
 });
 Route::get('/a-propos', function () {
-    return view('a-propos');
-});
-Route::get('/a-propos', function () {
-    return view('a-propos');
+    return view('a-propos', [
+        'auteur' => 'Hadil Daly',
+        'groupe' => 'MDW32',
+    ]);
 });
 ?>
