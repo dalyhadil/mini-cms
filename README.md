@@ -11,6 +11,17 @@ Mini-CMS évoluera au fil du semestre vers une petite plateforme de publication 
 - Routes : `/`, `/bonjour`, `/bonjour-court`, `/bienvenue`, `/version`, `/heure` et `/a-propos`.
 - Vues Blade : `bienvenue`, `heure` et `a-propos`.
 
+## Routes disponibles
+
+| Méthode | URI | Réponse |
+|---|---|---|
+| GET | `/` | Page d'accueil |
+| GET | `/bonjour` | Message Bonjour |
+| GET | `/bonjour-court` | Message court |
+| GET | `/bienvenue` | Vue bienvenue |
+| GET | `/version` | Version Laravel |
+| GET | `/heure` | Vue heure |
+| GET | `/a-propos` | Vue `a-propos` avec le nom de l'auteur et le groupe |
 ## Prérequis
 
 - PHP 8.3+ et Composer.
