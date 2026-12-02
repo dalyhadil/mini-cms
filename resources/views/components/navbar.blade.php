@@ -1,19 +1,10 @@
-<nav class="mx-auto flex max-w-3xl items-center gap-6 px-4 py-4">
-    <a href="{{ route('home') }}" class="text-lg font-bold">Mini-CMS</a>
+<header class="bg-white border-b border-gray-200">
+    <nav class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center gap-2" aria-label="Navigation principale">
+        <a href="{{ route('home') }}" class="font-bold text-lg text-indigo-600 mr-4">Mini-CMS</a>
 
-    <x-nav-link href="{{ route('home') }}" :active="request()->routeIs('home')">
-        Accueil
-    </x-nav-link>
-
-    <x-nav-link href="{{ route('posts.index') }}" :active="request()->routeIs('posts.index', 'posts.show', 'posts.archive')">
-        Articles
-    </x-nav-link>
-
-    <x-nav-link href="{{ route('time') }}" :active="request()->routeIs('time')">
-        Heure
-    </x-nav-link>
-
-    <x-nav-link href="{{ route('about') }}" :active="request()->routeIs('about')">
-        À propos
-    </x-nav-link>
-</nav>
+        <x-nav-link to="home">Accueil</x-nav-link>
+        <x-nav-link to="posts.index" match="posts.*">Articles</x-nav-link>
+        <x-nav-link to="time">Heure</x-nav-link>
+        <x-nav-link to="about">À propos</x-nav-link>
+    </nav>
+</header>

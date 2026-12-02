@@ -1,8 +1,17 @@
-@props(['href', 'active' => false])
+@props(['to', 'match' => null])
 
-<a href="{{ $href }}"
-   class="{{ $active
-       ? 'font-semibold text-blue-600'
-       : 'text-gray-600 hover:text-gray-900' }}">
+@php
+    $active = request()->routeIs($match ?? $to);
+@endphp
+
+<a
+    href="{{ route($to) }}"
+    @if ($active) aria-current="page" @endif
+    {{ $attributes->class([
+        'px-3 py-2 rounded-md text-sm font-medium transition-colors',
+        'bg-indigo-600 text-white' => $active,
+        'text-gray-700 hover:bg-gray-100' => ! $active,
+    ]) }}
+>
     {{ $slot }}
 </a>
