@@ -18,9 +18,8 @@
     <p>Découvrir le framework Laravel, les routes et les vues Blade.</p>
 
     <nav>
-        <a href="/">Accueil</a> |
-        <a href="/bienvenue">Bienvenue</a> |
-        <a href="/heure">Heure</a>
-    </nav>
+    <a href="{{ route('home') }}">Accueil</a> |
+    <a href="/heure">Heure</a>
+</nav>
 </body>
 </html>
