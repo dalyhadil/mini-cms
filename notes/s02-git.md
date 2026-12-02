@@ -36,7 +36,7 @@ Sur un ordinateur personnel, on peut garder ce jeton.
 Sur un ordinateur partagé à l'université, il faut le supprimer à la fin de la séance pour empêcher les autres utilisateurs de pousser des modifications avec notre compte.
 ## 6. Historique depuis lab-01
 
-Nombre de commits depuis lab-01 : 6
+Nombre de commits depuis lab-01 : 5
 
 Fichiers modifiés depuis lab-01 : README.md, screenshots/s02-a-propos.png, routes/web.php, resources/views/a-propos.blade.php, notes/s02-git.md
 
