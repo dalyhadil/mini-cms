@@ -1,25 +1,11 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>À propos</title>
-</head>
-<body>
-    <h1>À propos de Mini CMS</h1>
+<x-layout>
+    <x-slot:title>À propos - Mini-CMS</x-slot:title>
 
-    <p>Bienvenue dans mon projet Mini CMS réalisé avec Laravel.</p>
-
-    <h2>À propos de moi</h2>
-    <p>Je suis {{ $auteur }}, étudiante en Développement Web et Multimédia à l'ISET Sidi Bouzid.</p>
-    <p>Groupe : {{ $groupe }}</p>
-
-    <h2>Objectif du projet</h2>
-    <p>Découvrir le framework Laravel, les routes et les vues Blade.</p>
-
-    <nav>
-    <a href="{{ route('home') }}">Accueil</a> |
-    <a href="/heure">Heure</a>
-</nav>
-</body>
-</html>
+    <h1 class="text-3xl font-bold">À propos de Mini-CMS</h1>
+    <p class="mt-4 text-gray-700">Mini-CMS est le projet fil rouge de l'Atelier Framework Côté Serveur (Laravel 13).</p>
+    <p class="mt-2 text-gray-700">Auteur : {{ $auteur }}</p>
+    <p class="mt-2 text-gray-700">Groupe : {{ $groupe }}</p>
+    <p class="mt-6">
+        <a href="/heure" class="text-red-600 underline">Heure du serveur</a>
+    </p>
+</x-layout>
