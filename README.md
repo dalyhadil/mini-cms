@@ -6,22 +6,23 @@ Auteur : Hadil Daly, groupe MDW32.
 
 Mini-CMS évoluera au fil du semestre vers une petite plateforme de publication : pages publiques, back-office authentifié, API JSON et tests Pest.
 
-## État actuel (tag lab-01b)
+## État actuel (tag lab-02)
 
-- Routes : `/`, `/bonjour`, `/bonjour-court`, `/bienvenue`, `/version`, `/heure` et `/a-propos`.
-- Vues Blade : `bienvenue`, `heure` et `a-propos`.
+- Routes nommées, toutes servies par des contrôleurs : `PageController` (pages) et `PostController` (articles).
+- Articles stockés dans un tableau PHP, sans base de données pour l'instant.
+- Layout Blade `<x-layout>` avec Tailwind chargé par Vite.
+- Base de données SQLite locale (`database/database.sqlite`, non versionnée).
 
 ## Routes disponibles
 
-| Méthode | URI | Réponse |
-|---|---|---|
-| GET | `/` | Page d'accueil |
-| GET | `/bonjour` | Message Bonjour |
-| GET | `/bonjour-court` | Message court |
-| GET | `/bienvenue` | Vue bienvenue |
-| GET | `/version` | Version Laravel |
-| GET | `/heure` | Vue heure |
-| GET | `/a-propos` | Vue `a-propos` avec le nom de l'auteur et le groupe |
+| Méthode | URI | Nom | Action |
+|---|---|---|---|
+| GET | `/` | `home` | `PageController@home` |
+| GET | `/a-propos` | `about` | `PageController@about` |
+| GET | `/heure` | `time` | `PageController@time` |
+| GET | `/posts` | `posts.index` | `PostController@index` |
+| GET | `/posts/archive/{year}` | `posts.archive` | `PostController@archive` |
+| GET | `/posts/{slug}` | `posts.show` | `PostController@show` |
 ## Prérequis
 
 - PHP 8.3+ et Composer.
