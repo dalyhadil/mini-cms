@@ -98,3 +98,8 @@ Ouvrir ensuite http://localhost:8000.
 ### Détail d'un article
 
 ![Détail d'un article](screenshots/s03-article.png)
+### Session 05
+
+![Liste paginée des articles](screenshots/s05-articles.png)
+
+![Formulaire avec erreurs de validation](screenshots/s05-formulaire.png)
