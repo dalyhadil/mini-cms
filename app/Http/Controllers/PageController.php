@@ -10,10 +10,10 @@ class PageController extends Controller
     public function home(): View
     {
         return view('home', [
-            'latestPosts' => Post::where('is_published', true)
-                ->latest('published_at')
-                ->take(3)
-                ->get(),
+            'latestPosts' => Post::published()
+              ->latest('published_at')
+              ->take(3)
+              ->get(),
         ]);
     }
 
