@@ -13,6 +13,18 @@
         Mini-CMS est le projet fil rouge de l'Atelier Framework Côté Serveur (Laravel 13).
     </p>
 
+    <h2 class="mt-8 mb-4 text-2xl font-bold">Derniers articles publiés</h2>
+
+    <div class="grid gap-6 md:grid-cols-2">
+        @forelse ($latestPosts as $post)
+            <x-post-card :post="$post" />
+        @empty
+            <x-alert type="warning" class="md:col-span-2">
+                Aucun article publié pour le moment.
+            </x-alert>
+        @endforelse
+    </div>
+
     <p class="mt-6">
         <a href="{{ route('about') }}" class="text-red-600 underline">
             En savoir plus sur le projet

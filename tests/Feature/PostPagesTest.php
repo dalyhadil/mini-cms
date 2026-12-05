@@ -48,4 +48,24 @@ it('shows the create form', function () {
     $this->get(route('posts.create'))
         ->assertOk()
         ->assertSee('Nouvel article');
+});it('shows only published posts on the home page', function () {
+    Post::create([
+        'title' => 'Article publié',
+        'slug' => 'article-publie',
+        'body' => 'Contenu de cet article publié.',
+        'is_published' => true,
+        'published_at' => now(),
+    ]);
+
+    Post::create([
+        'title' => 'Article brouillon',
+        'slug' => 'article-brouillon',
+        'body' => 'Contenu de cet article brouillon.',
+        'is_published' => false,
+    ]);
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('Article publié')
+        ->assertDontSee('Article brouillon');
 });
