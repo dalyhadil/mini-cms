@@ -32,6 +32,17 @@ class PostController extends Controller
                 ->paginate(4),
         ]);
     }
+    public function byCategory(Category $category): View
+{
+    return view('posts.index', [
+        'heading' => 'Catégorie : '.$category->name,
+        'posts' => $category->posts()
+            ->published()
+            ->with('user', 'category', 'tags')
+            ->latest('published_at')
+            ->paginate(4),
+    ]);
+}
 
     public function create(): View
     {
