@@ -1,4 +1,4 @@
-@props(['post' => null, 'categories'])
+@props(['post' => null, 'categories', 'tags'])
 
 <form method="POST" action="{{ $post ? route('posts.update', $post) : route('posts.store') }}" class="max-w-2xl space-y-5">
     @csrf
@@ -50,6 +50,29 @@
             @endforeach
         </select>
         @error('category_id')
+            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+        @enderror
+    </div>
+
+    <div>
+        <p class="mb-2 text-sm font-medium text-gray-700">Tags</p>
+        <div class="space-y-2">
+            @foreach ($tags as $tag)
+                <label class="flex items-center gap-2 text-sm text-gray-700">
+                    <input
+                        type="checkbox"
+                        name="tags[]"
+                        value="{{ $tag->id }}"
+                        @checked(in_array($tag->id, old('tags', $post?->tags->pluck('id')->all() ?? [])))
+                    >
+                    {{ $tag->name }}
+                </label>
+            @endforeach
+        </div>
+        @error('tags')
+            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+        @enderror
+        @error('tags.*')
             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
         @enderror
     </div>
