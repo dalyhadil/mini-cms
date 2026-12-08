@@ -1,3 +1,4 @@
+
 <?php
 
 use App\Http\Middleware\EnsureSiteIsWritable;
@@ -33,7 +34,13 @@ return Application::configure(basePath: dirname(__DIR__))
             $previous = $e->getPrevious();
 
             if ($previous instanceof ModelNotFoundException && $previous->getModel() === Post::class) {
-                return response()->view('errors.article-introuvable', [], 404);
+                $recentPosts = Post::with(['user', 'category', 'tags'])
+                    ->where('is_published', true)
+                    ->latest('published_at')
+                    ->take(3)
+                    ->get();
+
+                return response()->view('errors.article-introuvable', compact('recentPosts'), 404);
             }
 
             return null;

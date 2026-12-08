@@ -7,7 +7,8 @@ Auteur : Hadil Daly, groupe MDW32.
 Mini-CMS évoluera au fil du semestre vers une petite plateforme de publication : pages publiques, back-office authentifié, API JSON et tests Pest.
 
 
-## État actuel (tag lab-04b)
+
+## État actuel (tag lab-05)
 
 - CRUD complet des articles : liste, détail, création, modification et suppression.
 - Modèles `Category` et `Tag` reliés à `Post` : un article a une catégorie et un auteur (1:N) et plusieurs tags (N:N, table pivot `post_tag`).
@@ -17,8 +18,13 @@ Mini-CMS évoluera au fil du semestre vers une petite plateforme de publication 
 - Fabriques `PostFactory`, `CategoryFactory`, `TagFactory` et seeders.
 - Chargement anticipé avec `with()` pour éviter les problèmes N+1.
 - Articles liés : affichage de trois autres articles publiés de la même catégorie.
-- Tests Pest : `PostPagesTest`, `PostWriteTest`, `PostRelationsTest` et `PostTaxonomyTest`.
-- Suite de tests : 30 tests réussis et 82 assertions.
+- Validation des articles dans `StorePostRequest` et `UpdatePostRequest` avec `$request->validated()`.
+- Messages flash après création, modification, suppression et publication, affichés par le layout avec `x-alert`.
+- Middleware `EnsureSiteIsWritable` (alias `writable`) : avec `SITE_READ_ONLY=true`, les requêtes d'écriture reçoivent une erreur 503.
+- Page « Article introuvable » (404) pour un article inexistant ; les autres 404 gardent la page standard.
+- Tests Pest : `PostPagesTest`, `PostWriteTest`, `PostRelationsTest`, `PostTaxonomyTest` et `PostFeedbackTest`.
+- Suite de tests : 36 tests réussis.
+
 
 ## Données de démonstration
 
@@ -137,3 +143,8 @@ Ouvrir ensuite http://localhost:8000.
 ![Formulaire avec catégorie et tags](screenshots/s08-formulaire-relations.png)
 
 ![Page des articles par catégorie](screenshots/s08-page-categorie.png)
+### Session 09
+
+![Page d'un article avec le message flash « Article créé. »](screenshots/s09-message-flash.png)
+
+![Page Article introuvable avec les articles récents](screenshots/s09-article-introuvable.png)
