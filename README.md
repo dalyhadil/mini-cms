@@ -7,14 +7,18 @@ Auteur : Hadil Daly, groupe MDW32.
 Mini-CMS évoluera au fil du semestre vers une petite plateforme de publication : pages publiques, back-office authentifié, API JSON et tests Pest.
 
 
-## État actuel (tag lab-04)
+## État actuel (tag lab-04b)
 
 - CRUD complet des articles : liste, détail, création, modification et suppression.
 - Modèles `Category` et `Tag` reliés à `Post` : un article a une catégorie et un auteur (1:N) et plusieurs tags (N:N, table pivot `post_tag`).
-- Fabriques `PostFactory` (état `published()`), `CategoryFactory`, `TagFactory` et seeders pour un jeu de données réaliste.
-- Chargement anticipé avec `with()` ; `Model::preventLazyLoading()` signale tout problème N+1 hors production.
+- Formulaire des articles : sélection d'une catégorie et de plusieurs tags avec synchronisation via `sync()`.
+- Pages publiques des articles par catégorie et par tag, avec liaison par slug.
+- Accueil : affichage des catégories et tags populaires avec le nombre d'articles publiés.
+- Fabriques `PostFactory`, `CategoryFactory`, `TagFactory` et seeders.
+- Chargement anticipé avec `with()` pour éviter les problèmes N+1.
 - Articles liés : affichage de trois autres articles publiés de la même catégorie.
-- Tests Pest : `PostPagesTest`, `PostWriteTest` et `PostRelationsTest`.
+- Tests Pest : `PostPagesTest`, `PostWriteTest`, `PostRelationsTest` et `PostTaxonomyTest`.
+- Suite de tests : 30 tests réussis et 82 assertions.
 
 ## Données de démonstration
 
@@ -29,6 +33,8 @@ Après un clone, reconstruire la base avec `php artisan migrate:fresh --seed`. A
 | GET | `/heure` | `time` | `PageController@time` |
 | GET | `/posts` | `posts.index` | `PostController@index` |
 | GET | `/posts/archive/{year}` | `posts.archive` | `PostController@archive` |
+| GET | `/posts/categorie/{category:slug}` | `posts.category` | `PostController@byCategory` |
+| GET | `/posts/tag/{tag:slug}` | `posts.tag` | `PostController@byTag` |
 | GET | `/posts/create` | `posts.create` | `PostController@create` |
 | POST | `/posts` | `posts.store` | `PostController@store` |
 | GET | `/posts/{post}` | `posts.show` | `PostController@show` |
@@ -36,6 +42,7 @@ Après un clone, reconstruire la base avec `php artisan migrate:fresh --seed`. A
 | PUT | `/posts/{post}` | `posts.update` | `PostController@update` |
 | DELETE | `/posts/{post}` | `posts.destroy` | `PostController@destroy` |
 | PATCH | `/posts/{post}/publication` | `posts.publication` | `PostController@togglePublication` |
+
 ## Prérequis
 
 - PHP 8.3+ et Composer.
@@ -125,3 +132,8 @@ Ouvrir ensuite http://localhost:8000.
 ![Liste des articles avec leur catégorie, leur auteur et leurs tags](screenshots/s07-liste-relations.png)
 
 ![Page d'un article avec ses tags et les articles de la même catégorie](screenshots/s07-detail-tags.png)
+### Session 08
+
+![Formulaire avec catégorie et tags](screenshots/s08-formulaire-relations.png)
+
+![Page des articles par catégorie](screenshots/s08-page-categorie.png)
