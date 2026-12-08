@@ -13,6 +13,19 @@
         Mini-CMS est le projet fil rouge de l'Atelier Framework Côté Serveur (Laravel 13).
     </p>
 
+    <h2 class="mt-8 mb-4 text-2xl font-bold">Parcourir par catégorie</h2>
+
+    <ul class="mb-10 flex flex-wrap gap-3" aria-label="Catégories">
+        @foreach ($categories as $category)
+            <li>
+                <a href="{{ route('posts.category', $category) }}"
+                   class="inline-block rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-700 hover:border-indigo-600 hover:text-indigo-600">
+                    {{ $category->name }} ({{ $category->posts_count }})
+                </a>
+            </li>
+        @endforeach
+    </ul>
+
     <h2 class="mt-8 mb-4 text-2xl font-bold">Derniers articles publiés</h2>
 
     <div class="grid gap-6 md:grid-cols-2">
