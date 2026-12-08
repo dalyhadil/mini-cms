@@ -60,3 +60,59 @@ it('removes the pivot rows when a post is deleted', function () {
     $this->assertDatabaseMissing('post_tag', ['post_id' => $post->id]);
     $this->assertDatabaseHas('tags', ['id' => $tag->id]);
 });
+
+it('shows up to three other published posts from the same category', function () {
+    $category = Category::factory()->create();
+
+    $current = Post::factory()->published()->create([
+        'title' => 'Current Post',
+        'category_id' => $category->id,
+        'published_at' => now()->subDays(10),
+    ]);
+
+    Post::factory()->published()->createMany([
+        [
+            'title' => 'Related One',
+            'category_id' => $category->id,
+            'published_at' => now()->subDays(1),
+        ],
+        [
+            'title' => 'Related Two',
+            'category_id' => $category->id,
+            'published_at' => now()->subDays(2),
+        ],
+        [
+            'title' => 'Related Three',
+            'category_id' => $category->id,
+            'published_at' => now()->subDays(3),
+        ],
+        [
+            'title' => 'Related Four',
+            'category_id' => $category->id,
+            'published_at' => now()->subDays(4),
+        ],
+    ]);
+
+    $draft = Post::factory()->create([
+        'title' => 'Hidden Draft',
+        'category_id' => $category->id,
+    ]);
+
+    $response = $this->get(route('posts.show', $current));
+
+    $response->assertOk()
+        ->assertSee('Dans la même catégorie')
+        ->assertSee('Related One')
+        ->assertSee('Related Two')
+        ->assertSee('Related Three')
+        ->assertDontSee('Related Four')
+        ->assertDontSee('Hidden Draft');
+
+    $response->assertViewHas('related', function ($related) use ($current, $draft) {
+        expect($related)->toHaveCount(3);
+        expect($related->pluck('id'))->not->toContain($current->id);
+        expect($related->pluck('id'))->not->toContain($draft->id);
+
+        return true;
+    });
+});

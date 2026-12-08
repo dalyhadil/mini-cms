@@ -6,12 +6,20 @@ Auteur : Hadil Daly, groupe MDW32.
 
 Mini-CMS évoluera au fil du semestre vers une petite plateforme de publication : pages publiques, back-office authentifié, API JSON et tests Pest.
 
-## État actuel (tag lab-03b)
 
-- CRUD complet des articles : liste, détail, création, modification, suppression avec confirmation.
-- Colonne `excerpt` ajoutée par une nouvelle migration.
-- Scope `published` utilisé sur l'accueil et l'archive.
-- Tests Pest des lectures (`PostPagesTest`) et des écritures (`PostWriteTest`) : `php artisan test`.
+## État actuel (tag lab-04)
+
+- CRUD complet des articles : liste, détail, création, modification et suppression.
+- Modèles `Category` et `Tag` reliés à `Post` : un article a une catégorie et un auteur (1:N) et plusieurs tags (N:N, table pivot `post_tag`).
+- Fabriques `PostFactory` (état `published()`), `CategoryFactory`, `TagFactory` et seeders pour un jeu de données réaliste.
+- Chargement anticipé avec `with()` ; `Model::preventLazyLoading()` signale tout problème N+1 hors production.
+- Articles liés : affichage de trois autres articles publiés de la même catégorie.
+- Tests Pest : `PostPagesTest`, `PostWriteTest` et `PostRelationsTest`.
+
+## Données de démonstration
+
+Après un clone, reconstruire la base avec `php artisan migrate:fresh --seed`. Attention : cette commande vide la base avant de la remplir.
+
 ## Routes disponibles
 
 | Méthode | URI | Nom | Action |
@@ -111,3 +119,9 @@ Ouvrir ensuite http://localhost:8000.
 ![Formulaire de modification prérempli](screenshots/s06-modification.png)
 
 ![Confirmation de suppression](screenshots/s06-suppression.png)
+
+### Session 07
+
+![Liste des articles avec leur catégorie, leur auteur et leurs tags](screenshots/s07-liste-relations.png)
+
+![Page d'un article avec ses tags et les articles de la même catégorie](screenshots/s07-detail-tags.png)
