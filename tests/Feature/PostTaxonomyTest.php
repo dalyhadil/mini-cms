@@ -127,3 +127,62 @@ it('counts the published posts of each category on the home page', function () {
         ->assertOk()
         ->assertSee('Tutoriels (2)');
 });
+
+it('lists only published posts of a tag by its slug', function () {
+    $tag = Tag::factory()->create([
+        'name' => 'Laravel',
+        'slug' => 'laravel',
+    ]);
+
+    $published = Post::factory()->published()->create([
+        'title' => 'Article Laravel publié',
+    ]);
+
+    $draft = Post::factory()->create([
+        'title' => 'Article Laravel brouillon',
+    ]);
+
+    $other = Post::factory()->published()->create([
+        'title' => 'Article sans ce tag',
+    ]);
+
+    $published->tags()->attach($tag);
+    $draft->tags()->attach($tag);
+
+    $this->get('/posts/tag/laravel')
+        ->assertOk()
+        ->assertSee('Article Laravel publié')
+        ->assertDontSee('Article Laravel brouillon')
+        ->assertDontSee('Article sans ce tag');
+});
+
+it('returns 404 for an unknown tag slug', function () {
+    $this->get('/posts/tag/inconnu')->assertNotFound();
+});
+
+it('shows popular tags with published post counts and hides draft-only tags', function () {
+    $popularTag = Tag::factory()->create([
+        'name' => 'PHP',
+        'slug' => 'php',
+    ]);
+
+    $draftTag = Tag::factory()->create([
+        'name' => 'Draft Only',
+        'slug' => 'draft-only',
+    ]);
+
+    $publishedPosts = Post::factory(2)->published()->create();
+    $draftPost = Post::factory()->create();
+
+    foreach ($publishedPosts as $post) {
+        $post->tags()->attach($popularTag);
+    }
+
+    $draftPost->tags()->attach($draftTag);
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('PHP (2)')
+        ->assertDontSee('Draft Only');
+});
+

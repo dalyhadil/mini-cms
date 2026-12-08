@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Post;
+use App\Models\Tag;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\View\View;
 
@@ -23,6 +24,14 @@ class PageController extends Controller
             ])
                 ->orderBy('name')
                 ->get(),
+
+            'tags' => Tag::whereHas('posts', fn (Builder $query) => $query->published())
+    ->withCount([
+        'posts' => fn (Builder $query) => $query->published(),
+    ])
+    ->orderByDesc('posts_count')
+    ->orderBy('name')
+    ->get(),
         ]);
     }
 
