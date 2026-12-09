@@ -172,3 +172,14 @@ Back-office des catégories et des tags, validation en français et pages d'erre
 ![Validation française du formulaire catégorie](screenshots/s10-validation.png)
 
 ![Page 404 personnalisée](screenshots/s10-404.png)
+### Session 11 — Authentification et autorisations
+
+- Inscription manuelle avec `Hash::make()`.
+- Connexion avec `Auth::attempt()` et régénération de session.
+- Déconnexion avec `Auth::logout()`.
+- Gestion des rôles `author` et `admin`.
+- Middleware `auth` pour protéger les opérations d'écriture.
+- Chaque article est associé à son auteur.
+- Gate `manage-categories` : gestion des catégories réservée aux administrateurs.
+- `PostPolicy` : seul l'auteur ou un administrateur peut modifier ou supprimer un article.
+- Tests Pest d'authentification et d'autorisation.
