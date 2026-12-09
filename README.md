@@ -8,7 +8,7 @@ Mini-CMS évoluera au fil du semestre vers une petite plateforme de publication 
 
 
 
-## État actuel (tag lab-05)
+## État actuel (tag lab-05b)
 
 - CRUD complet des articles : liste, détail, création, modification et suppression.
 - Modèles `Category` et `Tag` reliés à `Post` : un article a une catégorie et un auteur (1:N) et plusieurs tags (N:N, table pivot `post_tag`).
@@ -24,7 +24,12 @@ Mini-CMS évoluera au fil du semestre vers une petite plateforme de publication 
 - Page « Article introuvable » (404) pour un article inexistant ; les autres 404 gardent la page standard.
 - Tests Pest : `PostPagesTest`, `PostWriteTest`, `PostRelationsTest`, `PostTaxonomyTest` et `PostFeedbackTest`.
 - Suite de tests : 36 tests réussis.
-
+- Back-office des catégories et des tags sous `/admin`, avec Form Requests et messages flash.
+- Messages de validation en français (`lang/fr/validation.php`, `APP_LOCALE=fr`).
+- Pages 404 et 503 personnalisées dans le layout du site.
+- Page « Catégorie introuvable » avec la liste des catégories disponibles.
+- Tests Pest : `CategoryAdminTest`, `TagAdminTest`, `ErrorPagesTest` et `CategoryNotFoundTest`.
+- Suite de tests : 52 tests réussis.
 
 ## Données de démonstration
 
@@ -48,6 +53,18 @@ Après un clone, reconstruire la base avec `php artisan migrate:fresh --seed`. A
 | PUT | `/posts/{post}` | `posts.update` | `PostController@update` |
 | DELETE | `/posts/{post}` | `posts.destroy` | `PostController@destroy` |
 | PATCH | `/posts/{post}/publication` | `posts.publication` | `PostController@togglePublication` |
+| GET | `/admin/categories` | `admin.categories.index` | `CategoryController@index` |
+| GET | `/admin/categories/create` | `admin.categories.create` | `CategoryController@create` |
+| POST | `/admin/categories` | `admin.categories.store` | `CategoryController@store` |
+| GET | `/admin/categories/{category}/edit` | `admin.categories.edit` | `CategoryController@edit` |
+| PUT | `/admin/categories/{category}` | `admin.categories.update` | `CategoryController@update` |
+| DELETE | `/admin/categories/{category}` | `admin.categories.destroy` | `CategoryController@destroy` |
+| GET | `/admin/tags` | `admin.tags.index` | `TagController@index` |
+| GET | `/admin/tags/create` | `admin.tags.create` | `TagController@create` |
+| POST | `/admin/tags` | `admin.tags.store` | `TagController@store` |
+| GET | `/admin/tags/{tag}/edit` | `admin.tags.edit` | `TagController@edit` |
+| PUT | `/admin/tags/{tag}` | `admin.tags.update` | `TagController@update` |
+| DELETE | `/admin/tags/{tag}` | `admin.tags.destroy` | `TagController@destroy` |
 
 ## Prérequis
 
@@ -148,3 +165,10 @@ Ouvrir ensuite http://localhost:8000.
 ![Page d'un article avec le message flash « Article créé. »](screenshots/s09-message-flash.png)
 
 ![Page Article introuvable avec les articles récents](screenshots/s09-article-introuvable.png)
+### Session 10
+
+Back-office des catégories et des tags, validation en français et pages d'erreur personnalisées.
+
+![Validation française du formulaire catégorie](screenshots/s10-validation.png)
+
+![Page 404 personnalisée](screenshots/s10-404.png)
