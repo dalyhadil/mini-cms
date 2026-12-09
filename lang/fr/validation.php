@@ -5,6 +5,8 @@ return [
     'boolean' => 'Le champ :attribute doit être vrai ou faux.',
     'exists' => 'La valeur sélectionnée pour le champ :attribute est invalide.',
     'integer' => 'Le champ :attribute doit être un nombre entier.',
+    'confirmed' => 'La confirmation du champ :attribute ne correspond pas.',
+    'email' => 'Le champ :attribute doit être une adresse e-mail valide.',
 
     'max' => [
         'array' => 'Le champ :attribute ne doit pas contenir plus de :max éléments.',
@@ -35,5 +37,7 @@ return [
         'tags' => 'tags',
         'tags.*' => 'tag',
         'title' => 'titre',
+        'email' => 'adresse e-mail',
+        'password' => 'mot de passe',
     ],
 ];
